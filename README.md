@@ -63,7 +63,7 @@ git push
 * `public/` を `gh-pages` ブランチへ配置
 * GitHub Pages が配信
 
-ビルドは最新の Hugo で走る（`.github/workflows/deploy.yml` の `hugo-version: latest`）。Hugo 0.170.0（2026-11-13）で extended 版が無くなり、Sass の変換は Dart Sass だけになったので、ワークフローで Dart Sass を入れている（2026-11-15。入れないと `toCSS` が「no Dart Sass binary found」で落ちる）。新しい Hugo で落ちたときは、版を固定せず、サイトの側を新しい版に合わせて直す。テーマ stack（v4.0.0-beta.5 の次のコミット）は Hugo と Dart Sass の非推奨の警告を出している。
+ビルドは最新の Hugo で走る（`.github/workflows/deploy.yml` の `hugo-version: latest`）。Hugo 0.170.0（2026-11-13）で extended 版が無くなり、Sass の変換は Dart Sass だけになったので、ワークフローで Dart Sass を入れている（2026-11-15。入れないと `toCSS` が「no Dart Sass binary found」で落ちる）。新しい Hugo で落ちたときは、版を固定せず、サイトの側を新しい版に合わせて直す。テーマ stack は v4.0.3（2026-11-21 に更新し、Hugo の非推奨の警告を消した）。テーマを上げるときは、上書きしている `layouts/` に上流の変更を取り込む。
 
 ---
 
@@ -122,6 +122,8 @@ content/blog/<slug>/
 `assets/ts/gallery.ts` が画像の `alt` から `figcaption` を作るため、同じ説明を画像リンクの `"title"` に重ねない。本文と画像が同じ段落になった場合も、この override が段落を分割してキャプションを付ける。処理はブラウザ上の JavaScript で行われるので、静的 HTML に `figcaption` がないことだけでは表示失敗と判断できない。
 
 **写真はコミット前に位置情報（EXIF の GPS）を消す。** スマホの写真には撮影地の緯度経度が残り、公開サイトからそのまま配信される（2026-11-03 の点検で7件見つかり、GPS の項目だけ消した）。
+
+**下書きの写真は、公開するまでこのリポジトリに入れない。** サイトに出ていなくても、リポジトリからは誰でも開ける。公開する前に、位置情報はタグだけを消さず画素から書き出し直して消し、他人の顔・車のナンバーの隠し漏れを拡大して確かめる。
 
 サイト共用の画像は `static/images/` に置き、絶対パスで参照する。
 
