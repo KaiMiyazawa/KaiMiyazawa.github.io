@@ -63,6 +63,8 @@ git push
 * `public/` を `gh-pages` ブランチへ配置
 * GitHub Pages が配信
 
+push したら `gh run list -w deploy.yml` で実行ができたかを見る。できていなければ `gh workflow run deploy.yml --ref main` で手動で動かす。
+
 ビルドは最新の Hugo で走る（`.github/workflows/deploy.yml` の `hugo-version: latest`）。Hugo 0.170.0（2026-11-13）で extended 版が無くなり、Sass の変換は Dart Sass だけになったので、ワークフローで Dart Sass を入れている（2026-11-15。入れないと `toCSS` が「no Dart Sass binary found」で落ちる）。新しい Hugo で落ちたときは、版を固定せず、サイトの側を新しい版に合わせて直す。テーマ stack は v4.0.3（2026-11-21 に更新し、Hugo の非推奨の警告を消した）。テーマを上げるときは、上書きしている `layouts/` に上流の変更を取り込む。
 
 ---
